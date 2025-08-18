@@ -198,6 +198,24 @@
             #binding-cells = <0>;
             mods = <(MOD_LSFT)>;
         };
+
+        colon_mod: colon_mod {
+            compatible = "zmk,behavior-mod-morph";
+            label = "COLON_MOD";
+            bindings = <&kp PERIOD>, <&kp COLON>;
+
+            #binding-cells = <0>;
+            mods = <(MOD_LSFT)>;
+        };
+
+        semi_mod: semi_mod {
+            compatible = "zmk,behavior-mod-morph";
+            label = "SEMI_MOD";
+            bindings = <&kp COMMA>, <&kp SEMICOLON>;
+
+            #binding-cells = <0>;
+            mods = <(MOD_LSFT)>;
+        };
     };
 
     keymap {
@@ -222,10 +240,10 @@
             //                                     ┗━━━━━━━━━━━┻━━━━━━━━━━━┻━━━━━━━━━━━┛   ┗━━━━━━━━━━━┻━━━━━━━━━━━┻━━━━━━━━━━━┛
 
             bindings = <
-                       &kp Q                 &kp W               &kp E             &kp R             &kp T                  &kp Y                &kp U              &kp I              &kp O                &kp P
-                       &hm_l LEFT_CONTROL A  &hm_l LEFT_SHIFT S  &hm_l LEFT_ALT D  &hm_l LEFT_GUI F  &kp G                  &kp H                &hm_r RIGHT_GUI J  &hm_r RIGHT_ALT K  &hm_r RIGHT_SHIFT L  &hm_r RCTRL SQT
-&mt LEFT_SHIFT DELETE  &kp Z                 &kp X               &kp C             &kp V             &kp B                  &kp N                &kp M              &kp COMMA          &kp DOT              &kp FSLH         &mt RIGHT_GUI BACKSPACE
-                                                                 &mt LEFT_GUI TAB  &kp ENTER         &layer_tap_hold 1 1    &layer_tap_hold 1 1  &kp SPACE          &kp BACKSPACE
+                       &kp Q                 &kp W               &kp E             &kp R             &kp T               &kp Y                &kp U              &kp I              &kp O                &kp P
+                       &hm_l LEFT_CONTROL A  &hm_l LEFT_SHIFT S  &hm_l LEFT_ALT D  &hm_l LEFT_GUI F  &kp G               &kp H                &hm_r RIGHT_GUI J  &hm_r RIGHT_ALT K  &hm_r RIGHT_SHIFT L  &hm_r RCTRL SQT
+&mt LEFT_SHIFT DELETE  &kp Z                 &kp X               &kp C             &kp V             &kp B               &kp N                &kp M              &semi_mod          &kp DOT              &kp FSLH         &mt RIGHT_GUI RA(BACKSPACE)
+                                                                 &kp TAB           &kp ENTER         &mt LEFT_GUI TAB    &layer_tap_hold 1 1  &kp SPACE          &kp BACKSPACE
             >;
         };
 
@@ -246,10 +264,10 @@
             //                                     ┗━━━━━━━━━━━┻━━━━━━━━━━━┻━━━━━━━━━━━┛   ┗━━━━━━━━━━━┻━━━━━━━━━━━┻━━━━━━━━━━━┛
 
             bindings = <
-       &kp NUMBER_1  &kp NUMBER_2    &kp NUMBER_3  &kp NUMBER_4  &kp NUMBER_5     &kp NUMBER_6   &kp N7                         &kp N8          &kp N9                           &kp NUMBER_0
-       &kp LCTRL     &kp LEFT_SHIFT  &kp LEFT_ALT  &kp LEFT_GUI  &kp SEMICOLON    &kp MINUS      &kp EQUAL                      &kp UP_ARROW    &kp LEFT_BRACKET                 &kp RIGHT_BRACKET
-&mo 3  &trans        &kp GRAVE       &trans        &trans        &kp PERIOD       &kp BACKSLASH  &mt LEFT_ARROW RA(LEFT_ARROW)  &kp DOWN_ARROW  &mt RIGHT_ARROW RA(RIGHT_ARROW)  &kp RIGHT_SHIFT    &layer_tap_hold 2 2
-                                     &trans        &trans        &trans           &trans         &trans                         &trans
+       &kp NUMBER_1  &kp NUMBER_2    &kp NUMBER_3  &kp NUMBER_4  &kp NUMBER_5     &kp NUMBER_6         &kp N7          &kp N8          &kp N9            &kp NUMBER_0
+       &kp LCTRL     &kp LEFT_SHIFT  &kp LEFT_ALT  &kp LEFT_GUI  &kp SEMICOLON    &kp MINUS            &kp EQUAL       &kp UP_ARROW    &kp LEFT_BRACKET  &kp RIGHT_BRACKET
+&mo 3  &trans        &kp GRAVE       &trans        &trans        &kp PERIOD       &kp BACKSLASH        &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW   &kp RIGHT_SHIFT    &layer_tap_hold 2 2
+                                     &trans        &trans        &to 0            &layer_tap_hold 2 2  &trans          &trans
             >;
         };
 
@@ -270,10 +288,10 @@
             //                                     ┗━━━━━━━━━━━┻━━━━━━━━━━━┻━━━━━━━━━━━┛   ┗━━━━━━━━━━━┻━━━━━━━━━━━┻━━━━━━━━━━━┛
 
             bindings = <
-       &kp C_BRIGHTNESS_DEC  &kp C_BRIGHTNESS_INC  &kp K_PREV            &kp K_PLAY_PAUSE       &kp K_NEXT           &kp K_MUTE        &kp C_VOL_DN             &kp C_VOLUME_UP  &kp RC(MINUS)  &kp RS(RC(MINUS))
-       &kp LCTRL             &kp LEFT_SHIFT        &kp LEFT_ALT          &kp LEFT_GUI           &kp RA(RC(ENTER))    &kp LA(LC(LEFT))  &kp RA(RC(RIGHT_ARROW))  &kp UP_ARROW     &kp RG(RC(G))  &kp RIGHT_SHIFT
-&mo 3  &kp LG(MINUS)         &kp LG(PLUS)          &kp LG(LEFT_BRACKET)  &kp LG(RIGHT_BRACKET)  &kp LG(D)            &kp RG(RS(L))     &kp LEFT_ARROW           &kp DOWN         &kp RIGHT      &kp BSLH           &trans
-                                                   &trans                &trans                 &to 0                &to 0             &trans                   &trans
+       &kp C_BRIGHTNESS_DEC  &kp C_BRIGHTNESS_INC  &kp K_PREV            &kp K_PLAY_PAUSE       &kp K_NEXT           &kp K_MUTE           &kp C_VOL_DN             &kp C_VOLUME_UP  &kp RC(MINUS)  &kp RS(RC(MINUS))
+       &kp LCTRL             &kp LEFT_SHIFT        &kp LEFT_ALT          &kp LEFT_GUI           &kp RA(RC(ENTER))    &kp LA(LC(LEFT))     &kp RA(RC(RIGHT_ARROW))  &kp UP_ARROW     &kp RG(RC(G))  &kp RIGHT_SHIFT
+&mo 3  &kp LG(MINUS)         &kp LG(PLUS)          &kp LG(LEFT_BRACKET)  &kp LG(RIGHT_BRACKET)  &kp LG(D)            &kp RG(RS(L))        &kp LEFT_ARROW           &kp DOWN         &kp RIGHT      &kp BSLH           &trans
+                                                   &trans                &trans                 &to 0                &layer_tap_hold 3 3  &trans                   &trans
             >;
         };
 
@@ -294,10 +312,10 @@
             //                                     ┗━━━━━━━━━━━┻━━━━━━━━━━━┻━━━━━━━━━━━┛   ┗━━━━━━━━━━━┻━━━━━━━━━━━┻━━━━━━━━━━━┛
 
             bindings = <
-       &sys_reset   &bt BT_CLR    &out OUT_TOG  &none         &trans          &none  &kp F7  &kp F8  &kp F9  &kp F12
-       &bootloader  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3    &none  &kp F4  &kp F5  &kp F6  &bootloader
-&to 0  &none        &bt BT_PRV    &bt BT_NXT    &none         &none           &none  &kp F1  &kp F2  &kp F3  &kp F10      &trans
-                                  &trans        &trans        &to 0           &to 0  &trans  &trans
+       &sys_reset   &bt BT_CLR    &out OUT_TOG  &none         &trans          &none                &kp F7  &kp F8  &kp F9  &kp F12
+       &bootloader  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3    &none                &kp F4  &kp F5  &kp F6  &bootloader
+&to 0  &none        &bt BT_PRV    &bt BT_NXT    &none         &none           &none                &kp F1  &kp F2  &kp F3  &kp F10      &trans
+                                  &trans        &trans        &to 0           &layer_tap_hold 1 1  &trans  &trans
             >;
         };
     };
